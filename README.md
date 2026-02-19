@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LMMG SCRAPPER
 
-## Getting Started
+**LMMG SCRAPPER** es una herramienta de inteligencia comercial diseñada para identificar oportunidades B2B en tiempo real. Su función principal es escanear negocios locales (ej: "Sushis en Maipú") y detectar cuáles **no tienen sitio web**, facilitando la venta de servicios de desarrollo web y marketing digital.
 
-First, run the development server:
+![LMMG Scrapper Screenshot](public/screenshot.png)
+
+## 🚀 Arquitectura Híbrida
+
+El proyecto utiliza una arquitectura moderna de dos partes:
+
+1.  **Frontend (Interfaz Web)**: Construido con **Next.js 14**, Tailwind CSS y Shadcn/UI. Es la cara visible donde buscas y ves los resultados.
+2.  **Backend (Cerebro)**: Construido con **Python (Flask)**. Es el motor que navega por internet, simula ser un humano y extrae la información de contactos y estado web.
+
+## 🛠️ Requisitos Previos (Para instalar en otro PC)
+
+Si quieres mover este proyecto a otro computador, necesitas instalar estos dos programas base primero:
+
+1.  **Node.js** (v18 o superior): Para ejecutar el Frontend. [Descargar aquí](https://nodejs.org/).
+2.  **Python** (v3.10 o superior): Para ejecutar el Backend. [Descargar aquí](https://python.org/).
+
+## 📦 Guía de Instalación (Paso a Paso)
+
+Sigue estos pasos en el nuevo computador:
+
+### 1. Preparar el Backend (Python)
+Abre una terminal en la carpeta `backend`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd backend
+# Crear un entorno virtual (para no mezclar librerías)
+python -m venv venv
+
+# Activar el entorno
+# En Windows:
+.\venv\Scripts\activate
+# En Mac/Linux:
+# source venv/bin/activate
+
+# Instalar las dependencias
+pip install -r requirements.txt
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Preparar el Frontend (Web)
+Abre **otra** terminal en la carpeta `web-scraper` (o la raíz del proyecto web):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd web-scraper
+# Instalar dependencias de Next.js
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ▶️ Cómo Ejecutar (Día a Día)
 
-## Learn More
+Necesitas tener **dos terminales abiertas** simultáneamente:
 
-To learn more about Next.js, take a look at the following resources:
+**Terminal 1 (Backend):**
+```bash
+cd backend
+.\venv\Scripts\activate
+python main.py
+# Verás: Running on http://127.0.0.1:8000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Terminal 2 (Frontend):**
+```bash
+cd web-scraper
+npm run dev
+# Verás: Ready in http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+¡Listo! Abre tu navegador en `http://localhost:3000` y empieza a buscar leads.
 
-## Deploy on Vercel
+## ⚠️ Solución de Problemas Comunes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+*   **Error "pip no reconocido"**: Asegúrate de haber instalado Python y marcado la casilla "Add Python to PATH" durante la instalación.
+*   **No encuentra resultados**: Google puede bloquear búsquedas si haces demasiadas muy rápido. El sistema tiene "esperas" automáticas, pero úsalo con moderación.
+*   **Botones de contacto no hacen nada**: Asegúrate de tener configurado WhatsApp Web o una aplicación de teléfono en tu PC.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Desarrollado para **LMMG**.
